@@ -1,0 +1,6 @@
+<?php require 'common.php'; headerPage('Зарегистрированные участники'); ?>
+<div class="panel"><div class="actions"><a class="button" href="/conference.php">Регистрация</a><button id="refresh">Обновить</button><span id="status" role="status"></span></div><div class="scroll"><table><thead><tr><th>ФИО</th><th>Телефон</th><th>Email</th><th>Секция</th><th>Дата рождения</th><th>Доклад</th><th>Тема</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<script>
+async function load(){try{const response=await fetch('/participants-api.php',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();const rows=document.getElementById('rows');const fragment=document.createDocumentFragment();for(const p of data){const tr=document.createElement('tr');for(const value of [p.surname+' '+p.given_name+' '+p.patronymic,p.phone,p.email,p.section,p.birthday,Number(p.has_report)?'Да':'Нет',p.topic]){const td=document.createElement('td');td.textContent=value||'—';tr.append(td);}fragment.append(tr);}rows.replaceChildren(fragment);document.getElementById('status').textContent='Участников: '+data.length+' · '+new Date().toLocaleTimeString();}catch{document.getElementById('status').textContent='Ошибка обновления списка';}}
+document.getElementById('refresh').addEventListener('click',load);load();setInterval(load,5000);
+</script><?php footerPage(); ?>

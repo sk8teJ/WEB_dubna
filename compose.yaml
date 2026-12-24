@@ -1,0 +1,35 @@
+services:
+  web:
+    build: .
+    ports: ["8080:80"]
+    environment:
+      DB_HOST: db
+      DB_NAME: web_dubna
+      DB_USER: student
+      DB_PASSWORD: student_local
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: web_dubna
+      MYSQL_USER: student
+      MYSQL_PASSWORD: student_local
+      MYSQL_ROOT_PASSWORD: root_local
+    volumes:
+      - data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports: ["8081:80"]
+    environment:
+      PMA_HOST: db
+    depends_on: [db]
+volumes:
+  data:
