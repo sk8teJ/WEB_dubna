@@ -1,12 +1,12 @@
-<?php require 'common.php'; headerPage('Практические задания'); ?>
-<p class="intro">Основы веб-программирования · Казак Никита Александрович</p>
-<div class="cards">
+<?php require 'common.php'; headerPage('Веб-программирование'); ?>
+<section class="hero"><div class="hero-content"><p class="hero-label">УНИВЕРСИТЕТ ДУБНА · ПРАКТИЧЕСКИЕ РАБОТЫ</p><h2>Исследуй.<br>Создавай.<br><em>Открывай новое.</em></h2><p>Казак Никита Александрович</p><a class="button" href="#tasks">Смотреть задания ↓</a></div><div class="hero-aside"><span>06</span><p>Практических работ</p></div></section>
+<section id="tasks" class="task-section"><h2>Задания</h2><div class="cards">
 <?php foreach ([
-['01','Регистрация участников','conference.php','Форма конференции и список участников'],
-['02','Фотогалерея','gallery.php','Просмотр фотографий'],
-['03','Регистрация на сайт','auth.php','Создание аккаунта и авторизация'],
-['04','Минитвитер','messages.php','Лента сообщений'],
-['05','Тест','quiz.php','Шесть вопросов по веб-программированию'],
-['07','Верстка по шаблону','template.php','Сайт компании']
-] as [$n,$title,$url,$desc]): ?><a class="card" href="<?=e($url)?>"><small>Задание <?=$n?></small><h2><?=e($title)?></h2><p><?=e($desc)?></p><span>Открыть →</span></a><?php endforeach; ?>
-</div><?php footerPage(); ?>
+['01','Регистрация участников','conference.php','Форма конференции и список участников','conference'],
+['02','Фотогалерея','gallery.php','Интерактивная коллекция фотографий','gallery'],
+['03','Регистрация на сайт','auth.php','Создание аккаунта и авторизация','auth'],
+['04','Минитвитер','messages.php','Лента сообщений','messages'],
+['05','Тест','quiz.php','Шесть вопросов по веб-программированию','quiz'],
+['07','Верстка по шаблону','template.php','Сайт компании','template']
+] as [$n,$title,$url,$desc,$kind]): ?><a class="card task-card <?=$kind?>" href="<?=e($url)?>"><small>Задание <?=$n?></small><div><h2><?=e($title)?></h2><p><?=e($desc)?></p></div><span class="card-arrow" aria-label="Открыть">↗</span></a><?php endforeach; ?>
+</div></section><?php footerPage(); ?>

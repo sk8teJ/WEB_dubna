@@ -1,8 +1,16 @@
 <?php require 'common.php'; headerPage('Фотогалерея'); ?>
-<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.photo{padding:0;background:white;color:#182334;overflow:hidden;text-align:left;border:1px solid #dfe5ec}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.photo span{display:block;padding:12px}.lightbox{border:0;border-radius:12px;background:#14263b;color:white;max-width:95vw;width:850px;padding:12px}.lightbox::backdrop{background:#000c}.lightbox img{display:block;width:100%;max-height:70vh;object-fit:contain}.lightbox .actions{justify-content:space-between;margin-top:12px}@media(max-width:750px){.gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.gallery{grid-template-columns:1fr}}</style>
-<p class="intro">Природа и путешествия. Нажмите на фотографию для просмотра.</p>
-<div class="gallery">
+<link rel="stylesheet" href="/assets/gallery.css">
+<section class="gallery-scene" aria-label="Интерактивная фотогалерея">
+<div class="gallery-copy"><p>КОЛЛЕКЦИЯ ФОТОГРАФИЙ</p><h2>За пределами<br><em>кадра.</em></h2><span>Шесть взглядов на мир</span></div>
+<div class="orbit" id="orbit">
 <?php foreach(['Горы','Лес','Море','Озеро','Пустыня','Водопад'] as $i=>$name):?>
-<button class="photo" data-index="<?=$i?>"><img src="/assets/photo-<?=$i?>.jpg" alt="<?=e($name)?>"><span><?=e($name)?></span></button><?php endforeach;?>
-</div><dialog class="lightbox"><img alt=""><div class="actions"><button id="prev" aria-label="Предыдущая фотография">←</button><span id="caption"></span><button id="next" aria-label="Следующая фотография">→</button><button id="close">Закрыть</button></div></dialog>
-<script>const photos=[...document.querySelectorAll('.photo')],dialog=document.querySelector('dialog');let current=0;function show(i){current=(i+photos.length)%photos.length;const img=photos[current].querySelector('img');dialog.querySelector('img').src=img.src;dialog.querySelector('img').alt=img.alt;document.querySelector('#caption').textContent=img.alt;}photos.forEach((p,i)=>p.addEventListener('click',()=>{show(i);dialog.showModal()}));document.querySelector('#prev').onclick=()=>show(current-1);document.querySelector('#next').onclick=()=>show(current+1);document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});</script><?php footerPage();?>
+<button class="floating-photo" data-index="<?=$i?>" aria-label="Открыть фотографию <?=e($name)?>"><img src="/assets/photo-<?=$i?>.jpg" alt="<?=e($name)?>"><span><?=e($name)?></span></button><?php endforeach;?>
+</div>
+<div class="gallery-controls"><button id="backward" aria-label="Предыдущая фотография">←</button><button id="pause" aria-pressed="false">Пауза</button><button id="forward" aria-label="Следующая фотография">→</button></div>
+<a class="explore" href="#collection">Прокрутите для просмотра ↓</a>
+</section>
+<section id="collection" class="collection"><h2>Вся коллекция</h2><div class="ribbon">
+<?php foreach(['Горы','Лес','Море','Озеро','Пустыня','Водопад'] as $i=>$name): ?><button class="ribbon-photo" data-index="<?=$i?>"><img src="/assets/photo-<?=$i?>.jpg" alt="<?=e($name)?>"><span>0<?=$i+1?> / <?=e($name)?></span></button><?php endforeach;?>
+</div></section>
+<dialog class="lightbox"><img alt=""><div class="actions"><button id="prev" aria-label="Предыдущая фотография">←</button><span id="caption"></span><button id="next" aria-label="Следующая фотография">→</button><button id="close">Закрыть</button></div></dialog>
+<script src="/assets/gallery.js" defer></script><?php footerPage();?>
