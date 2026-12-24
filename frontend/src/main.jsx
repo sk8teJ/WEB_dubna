@@ -36,6 +36,13 @@ const tasks = [
   ["04", "Минитвитер", "messages", "Общение и публикации", MessageCircle],
   ["05", "Тест", "quiz", "Проверьте знания веб-разработки", ClipboardCheck],
   [
+    "06",
+    "Лендинг WordPress",
+    "wordpress",
+    "Цифровая мастерская — лендинг на WordPress",
+    Layout,
+  ],
+  [
     "07",
     "Вёрстка по шаблону",
     "template",
@@ -55,7 +62,12 @@ const labels = {
   report: "Доклад",
   topic: "Тема доклада",
 };
-const link = (page) => (page === "template" ? "/template.php" : "#/" + page);
+const link = (page) =>
+  page === "wordpress"
+    ? "http://localhost:8082/"
+    : page === "template"
+      ? "/template.php"
+      : "#/" + page;
 function navigate(page) {
   location.hash = "/" + page;
 }
@@ -885,7 +897,11 @@ function App() {
           <nav className={menu ? "open" : ""}>
             {tasks.map(([n, t, p]) => (
               <a className={page === p ? "current" : ""} href={link(p)} key={p}>
-                {p === "template" ? "Шаблон" : t}
+                {p === "template"
+                  ? "Шаблон"
+                  : p === "wordpress"
+                    ? "WordPress"
+                    : t}
               </a>
             ))}
           </nav>

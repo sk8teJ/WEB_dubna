@@ -31,7 +31,7 @@ function login(int $id, bool $remember): void {
     cookie($secret,$remember ? time()+2592000 : time()-3600);
 }
 function headerPage(string $title): void {
-    ?><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?=e($title)?></title><link rel="stylesheet" href="/assets/style.css"></head><body><header><nav><a class="brand" href="/">WEB / ДУБНА</a><a href="/conference.php">Конференция</a><a href="/gallery.php">Галерея</a><a href="/auth.php">Аккаунт</a><a href="/messages.php">Минитвитер</a><a href="/quiz.php">Тест</a><a href="/template.php">Шаблон</a></nav></header><main><h1><?=e($title)?></h1><?php
+    ?><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?=e($title)?></title><link rel="stylesheet" href="/assets/style.css"></head><body><header><nav><a class="brand" href="/">WEB / ДУБНА</a><a href="/conference.php">Конференция</a><a href="/gallery.php">Галерея</a><a href="/auth.php">Аккаунт</a><a href="/messages.php">Минитвитер</a><a href="/quiz.php">Тест</a><a href="http://localhost:8082/">WordPress</a><a href="/template.php">Шаблон</a></nav></header><main><h1><?=e($title)?></h1><?php
 }
 function footerPage(): void { echo '</main><footer>Практические задания по веб-программированию · Университет Дубна</footer></body></html>'; }
 function errorBox(string $error): void { if($error!=='') echo '<p class="error" role="alert">'.e($error).'</p>'; }

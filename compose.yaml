@@ -10,6 +10,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      wordpress:
+        condition: service_healthy
   db:
     image: mysql:8.4
     environment:
@@ -31,5 +33,44 @@ services:
     environment:
       PMA_HOST: db
     depends_on: [db]
+  wordpress-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress_local
+      MYSQL_ROOT_PASSWORD: wordpress_root_local
+    volumes:
+      - wordpress_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    build:
+      context: .
+      dockerfile: wordpress/Dockerfile
+    ports: ["127.0.0.1:8082:80"]
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress_local
+      WP_PUBLIC_URL: http://localhost:8082
+      WP_ADMIN_USER: student
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:-Dubna-local-2026!}
+    volumes:
+      - wordpress_data:/var/www/html
+    depends_on:
+      wordpress-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-H", "Host: localhost:8082", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 volumes:
   data:
+  wordpress_data:
+  wordpress_db_data:

@@ -10,6 +10,7 @@ const colors = [
   "#ede9dc",
   "#1c1c1c",
   "#f54a37",
+  "#dce75c",
   "#baddf3",
 ];
 const titles = [
@@ -18,9 +19,10 @@ const titles = [
   "АККАУНТ",
   "МИНИТВИТЕР",
   "ТЕСТ",
+  "WORDPRESS",
   "ВЁРСТКА",
 ];
-const numbers = ["01", "02", "03", "04", "05", "07"];
+const numbers = ["01", "02", "03", "04", "05", "06", "07"];
 let lastActive = 0;
 const photo = (i) => `/assets/photo-${i}.jpg`;
 const mix = (a, b, t) => a + (b - a) * t;
@@ -95,6 +97,14 @@ function sheet(i, kind) {
         }
         break;
       case 5:
+        ctx.fillStyle = "#dce75c";
+        ctx.fillRect(28, 110, 456, 390);
+        ctx.fillStyle = "#1d1d1f";
+        text("W", 48, 280, 150, 700);
+        text("Идеи становятся", 48, 360, 35, 600);
+        text("сайтами.", 48, 410, 40, 600);
+        break;
+      case 6:
         ctx.fillStyle = "#d5d5d5";
         ctx.fillRect(28, 125, 456, 92);
         ctx.fillStyle = "#888";
@@ -158,11 +168,11 @@ function PaperWorld({ state, onUnavailable, onLoad }) {
     const pointer = new THREE.Vector2(100, 100),
       prev = new THREE.Vector2(100, 100);
     let speed = 0;
-    for (let i = 0; i < 18; i++) {
-      const index = i % 6,
-        kind = Math.floor(i / 6);
+    for (let i = 0; i < 20; i++) {
+      const index = i < 14 ? i % 7 : i - 14,
+        kind = i < 7 ? 0 : i < 14 ? 1 : 2;
       let texture = sheet(index, kind);
-      if (kind === 2 || (kind === 1 && index === 5)) {
+      if (kind === 2 || (kind === 1 && index === 6)) {
         loader.load(
           kind === 2 ? photo(index) : "/assets/template-preview.jpg",
           (t) => {
@@ -263,8 +273,8 @@ function PaperWorld({ state, onUnavailable, onLoad }) {
       for (let i = 0; i < cards.length; i++) {
         const c = cards[i],
           m = c.mesh,
-          angle = (i / 18) * Math.PI * 2 + t * 0.055,
-          ring = (i / 18) * Math.PI * 2 + t * 0.045;
+          angle = (i / 20) * Math.PI * 2 + t * 0.055,
+          ring = (i / 20) * Math.PI * 2 + t * 0.045;
         const mobile = aspect < 0.9;
         const rx = mobile ? 1.6 : Math.max(3, aspect * 4.65),
           ry = mobile ? 1.67 : 3.45;
@@ -287,8 +297,8 @@ function PaperWorld({ state, onUnavailable, onLoad }) {
         rotZ = mix(rotZ, 0, a0);
         rotX = mix(rotX, 0.06, a0);
         scale = mix(scale, mobile ? 0.75 : 1.04, a0);
-        const col = i % 6,
-          row = Math.floor(i / 6);
+        const col = i % 7,
+          row = Math.floor(i / 7);
         x = mix(x, (col - 2.5) * 1.35 - aspect * 1.3, a1);
         y = mix(
           y,
@@ -301,9 +311,9 @@ function PaperWorld({ state, onUnavailable, onLoad }) {
         rotX = mix(rotX, -0.25, a1);
         scale = mix(scale, 0.88, a1);
         const cx2 = mobile ? 0 : aspect * 1.95;
-        const j = i % 6,
-          k = Math.floor(i / 6),
-          ang = (j * Math.PI) / 3 + t * 0.22;
+        const j = i < 14 ? i % 7 : i - 14,
+          k = i < 7 ? 0 : i < 14 ? 1 : 2,
+          ang = (j * Math.PI * 2) / (k === 2 ? 6 : 7) + t * 0.22;
         let tx = Math.cos(ang) * 1.8 + cx2,
           ty = Math.sin(ang) * 1.3,
           tz = Math.cos(ang) * 0.5,
@@ -332,20 +342,27 @@ function PaperWorld({ state, onUnavailable, onLoad }) {
           ty = Math.sin(ang) * 0.7;
           ry2 = -0.4;
           rz2 = -0.15;
-        } else if (active === 5) {
+        } else if (active >= 5) {
           tx = cx2 + (j - 2.5) * 0.29;
           ty = (j - 2.5) * 0.17;
           tz = j * 0.16;
           ry2 = -0.48;
           rz2 = 0.07;
         }
-        if (active === 5 && k === 1 && j === 5) {
+        if (active === 6 && k === 1 && j === 6) {
           tx = cx2;
           ty = 0;
           tz = 2.5;
           ry2 = 0;
           rz2 = 0;
           s = 2.15;
+        } else if (active === 5 && k === 1 && j === 5) {
+          tx = cx2;
+          ty = 0;
+          tz = 2.2;
+          ry2 = 0;
+          rz2 = 0;
+          s = 1.65;
         } else if (active === 2 && k === 1 && j === 2) {
           tx = cx2;
           ty = 0.15;
@@ -512,8 +529,8 @@ export default function Home({ tasks, link }) {
           setProgress(p);
           if (self.progress > 0.68) {
             const next = Math.min(
-              5,
-              Math.floor(((self.progress - 0.68) / 0.32) * 6),
+              tasks.length - 1,
+              Math.floor(((self.progress - 0.68) / 0.32) * tasks.length),
             );
             choose(next);
           }
@@ -572,7 +589,7 @@ export default function Home({ tasks, link }) {
               </h1>
               <h2>
                 <span>
-                  Шесть
+                  Семь
                   <br />
                   <PracticeWord />
                 </span>
