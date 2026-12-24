@@ -13,6 +13,6 @@ COPY wordpress/theme/ /opt/dubna/theme/
 COPY wordpress/landing.html wordpress/bootstrap.php wordpress/wp-config-template.php /opt/dubna/
 COPY site/assets/photo-3.jpg /opt/dubna/landscape.jpg
 COPY wordpress/entrypoint.sh /usr/local/bin/dubna-wordpress-start
-RUN chmod +x /usr/local/bin/dubna-wordpress-start
+RUN sed -i 's/\r$//' /usr/local/bin/dubna-wordpress-start && chmod +x /usr/local/bin/dubna-wordpress-start
 ENTRYPOINT ["/usr/local/bin/dubna-wordpress-start"]
 CMD ["apache2-foreground"]
