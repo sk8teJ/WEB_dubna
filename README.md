@@ -27,3 +27,9 @@ phpMyAdmin доступен по http://localhost:8081. Сервер db, пол�
 Задание №6 исключено из текущего объема.
 
 Фотографии галереи — демонстрационные изображения сервиса Lorem Picsum (https://picsum.photos/), сохраненные в репозитории для автономного просмотра.
+
+## Обновление интерфейса (версия 2)
+
+React 19, Vite, Tailwind CSS 4, GSAP ScrollTrigger, Three.js CSS3DRenderer и PHP JSON API. Запуск через Docker Compose собирает фронтенд автоматически. Задание №7 использует отдельный HTML/CSS-макет преподавателя. Данные прежней версии остаются в MySQL volume.
+
+Для обновления скачанного проекта: git pull origin main, затем docker compose up -d --build.
